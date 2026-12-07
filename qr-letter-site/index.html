@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090c19">
+  <meta name="description" content="A personal letter beneath the Taj Mahal night sky.">
+  <title>A Letter from the Taj Mahal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #090c19;
+      color: #f5eedf;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-width: 320px;
+      scroll-behavior: auto;
+      background: #090c19;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(80, 72, 126, .22), transparent 42rem),
+        radial-gradient(ellipse at 84% 54%, rgba(148, 105, 61, .1), transparent 38rem),
+        linear-gradient(180deg, #090c19, #101222 52%, #090c19);
+    }
+
+    button { font: inherit; }
+
+    .intro {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      padding: max(28px, env(safe-area-inset-top)) 22px max(34px, env(safe-area-inset-bottom));
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at center, rgba(22, 24, 43, .06), rgba(4, 6, 15, .76)),
+        linear-gradient(180deg, rgba(5, 7, 17, .2), rgba(5, 7, 17, .68));
+    }
+
+    .intro::before {
+      position: absolute;
+      z-index: -1;
+      inset: -10%;
+      background:
+        radial-gradient(circle at 18% 28%, rgba(255, 227, 181, .2) 0 1px, transparent 2px),
+        radial-gradient(circle at 76% 18%, rgba(225, 214, 255, .36) 0 1px, transparent 2px),
+        radial-gradient(circle at 82% 66%, rgba(255, 231, 183, .28) 0 1px, transparent 2px),
+        radial-gradient(circle at 30% 78%, rgba(204, 211, 255, .28) 0 1px, transparent 2px);
+      background-size: 173px 181px, 229px 211px, 191px 233px, 257px 197px;
+      opacity: .65;
+      content: "";
+      pointer-events: none;
+    }
+
+    .intro-content {
+      width: min(100%, 760px);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #e7cd99;
+      font: 500 .72rem/1.5 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .taj-button {
+      position: relative;
+      display: block;
+      width: min(100%, 690px);
+      margin: 0 auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(241, 218, 173, .46);
+      border-radius: 14px;
+      background: #141622;
+      box-shadow: 0 20px 80px rgba(0, 0, 0, .56), 0 0 34px rgba(238, 195, 115, .12);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: border-color .5s ease, box-shadow .5s ease, transform .5s ease;
+    }
+
+    .taj-button:hover,
+    .taj-button:focus-visible {
+      border-color: rgba(255, 225, 166, .9);
+      box-shadow: 0 22px 90px rgba(0, 0, 0, .62), 0 0 46px rgba(238, 195, 115, .2);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .taj-button:disabled { cursor: default; }
+
+    .taj-image {
+      display: block;
+      width: 100%;
+      height: clamp(250px, 55svh, 510px);
+      object-fit: cover;
+      object-position: center 54%;
+      filter: brightness(.79) saturate(.82);
+      transition: filter 1.4s ease, transform 5s ease;
+    }
+
+    .taj-button:hover .taj-image,
+    .taj-button:focus-visible .taj-image { filter: brightness(.9) saturate(.95); }
+
+    .taj-image-fallback {
+      display: none;
+      min-height: clamp(250px, 55svh, 510px);
+      place-content: center;
+      gap: 12px;
+      padding: 32px;
+      color: #e8ddc8;
+      background:
+        radial-gradient(ellipse at center, rgba(201, 164, 104, .12), transparent 58%),
+        linear-gradient(145deg, #171929, #0b0d19);
+    }
+
+    .taj-image-fallback strong {
+      color: #f0d7a2;
+      font-size: 1.1rem;
+      font-weight: 400;
+    }
+
+    .taj-image-fallback span {
+      color: #c3bdaf;
+      font: 400 .9rem/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    .intro.has-missing-image .taj-image { display: none; }
+    .intro.has-missing-image .taj-image-fallback { display: grid; }
+
+    .touch-prompt {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      display: grid;
+      min-height: 74px;
+      align-content: end;
+      justify-items: center;
+      gap: 5px;
+      padding: 26px 12px 13px;
+      color: #fff7e6;
+      background: linear-gradient(180deg, transparent, rgba(5, 7, 16, .86));
+      font-size: clamp(1.02rem, 3.8vw, 1.27rem);
+      letter-spacing: .025em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .9);
+    }
+
+    .touch-prompt small {
+      color: rgba(255, 240, 211, .77);
+      font: 400 .68rem/1.4 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .intro-note {
+      min-height: 1.5em;
+      margin: 16px 0 0;
+      color: rgba(235, 225, 206, .68);
+      font: 400 .79rem/1.6 "Segoe UI", Arial, sans-serif;
+    }
+
+    .soundtrack {
+      display: block;
+      width: min(100%, 420px);
+      height: 40px;
+      margin: 12px auto 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .8s ease;
+    }
+
+    .experience.is-open .soundtrack {
+      opacity: .76;
+      pointer-events: auto;
+    }
+
+    .letter-wrap {
+      position: relative;
+      width: min(100% - 34px, 760px);
+      margin: 0 auto;
+      padding: clamp(50px, 10vw, 100px) 0 max(90px, env(safe-area-inset-bottom));
+    }
+
+    .letter-card {
+      position: relative;
+      padding: clamp(25px, 6vw, 58px) clamp(20px, 7vw, 70px);
+      overflow: hidden;
+      border: 1px solid rgba(231, 202, 149, .2);
+      border-radius: 5px;
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(205, 169, 110, .1), transparent 46%),
+        rgba(13, 15, 28, .72);
+      box-shadow: 0 25px 100px rgba(0, 0, 0, .24), 0 0 45px rgba(202, 166, 106, .06);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1.7s ease, transform 1.7s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .letter-card::before {
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(231, 202, 149, .08);
+      content: "";
+      pointer-events: none;
+    }
+
+    .letter-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-kicker {
+      margin: 0 0 30px;
+      color: #d7bb81;
+      font: 500 .67rem/1.5 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .22em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .letter-copy {
+      color: #f3ecde;
+      font-size: clamp(1.04rem, 2.4vw, 1.2rem);
+      font-weight: 400;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+
+    .letter-copy p {
+      margin: 0 0 1.62em;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+
+    .letter-copy p.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-copy p:first-child {
+      color: #f1d89f;
+      font-size: clamp(1.25rem, 4vw, 1.65rem);
+      text-align: center;
+    }
+
+    .letter-copy p:last-child {
+      margin-top: 2.2em;
+      color: #f0d79f;
+      font-style: italic;
+    }
+
+    .scroll-control {
+      position: fixed;
+      z-index: 4;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      padding: 11px 16px;
+      border: 1px solid rgba(236, 208, 155, .48);
+      border-radius: 999px;
+      color: #f6e8c9;
+      background: rgba(18, 19, 32, .9);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .35);
+      font: 500 .78rem/1.3 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .025em;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .scroll-control.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .particle-canvas {
+      position: fixed;
+      z-index: 3;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .golden-ripple {
+      position: fixed;
+      z-index: 2;
+      width: 14px;
+      height: 14px;
+      border: 1px solid rgba(255, 223, 160, .92);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(255, 210, 124, .62), inset 0 0 16px rgba(255, 223, 160, .35);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(.12);
+    }
+
+    .experience.is-opening .golden-ripple {
+      animation: golden-ripple 2.3s cubic-bezier(.14, .72, .24, 1) both;
+    }
+
+    @keyframes golden-ripple {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.12); }
+      12% { opacity: .9; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(42); }
+    }
+
+    @media (max-width: 520px) {
+      .eyebrow { margin-bottom: 14px; letter-spacing: .18em; }
+      .taj-button { border-radius: 10px; }
+      .letter-wrap { width: min(100% - 24px, 760px); }
+      .letter-card { padding: 34px 22px; }
+      .letter-card::before { inset: 8px; }
+      .letter-copy { line-height: 1.83; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="experience" id="experience">
+    <section class="intro" id="intro" aria-labelledby="pageTitle">
+      <div class="intro-content">
+        <p class="eyebrow" id="pageTitle">A letter from the heart</p>
+        <button class="taj-button" id="tajButton" type="button" aria-label="Touch the Taj Mahal to open the letter" aria-controls="letterCard" aria-expanded="false">
+          <img class="taj-image" id="tajImage" src="tajmahal.jpg" alt="The Taj Mahal at dusk">
+          <span class="taj-image-fallback" id="imageFallback" aria-live="polite">
+            <strong>Taj Mahal image not found</strong>
+            <span>Add <code>tajmahal.jpg</code> beside this page to complete the experience.</span>
+          </span>
+          <span class="touch-prompt">
+            Touch the Taj Mahal...
+            <small>A little letter is waiting</small>
+          </span>
+        </button>
+        <p class="intro-note" id="introNote" aria-live="polite">A quiet moment beneath a sky of gold.</p>
+        <audio class="soundtrack" id="letterAudio" controls preload="none" src="QR.mp3" aria-hidden="true" tabindex="-1">
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+    </section>
+
+    <section class="letter-wrap" aria-label="The birthday letter">
+      <article class="letter-card" id="letterCard" aria-live="polite" aria-hidden="true">
+        <p class="letter-kicker">With warmth, from the Taj Mahal</p>
+        <div class="letter-copy" id="letterCopy"></div>
+      </article>
+    </section>
+  </main>
+
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <span class="golden-ripple" id="goldenRipple" aria-hidden="true"></span>
+  <button class="scroll-control" id="scrollControl" type="button" aria-hidden="true" tabindex="-1">Resume gentle scroll</button>
+
+  <script>
+    (() => {
+      const experience = document.getElementById("experience");
+      const intro = document.getElementById("intro");
+      const tajButton = document.getElementById("tajButton");
+      const tajImage = document.getElementById("tajImage");
+      const touchPrompt = document.querySelector(".touch-prompt");
+      const introNote = document.getElementById("introNote");
+      const letterAudio = document.getElementById("letterAudio");
+      const letterCard = document.getElementById("letterCard");
+      const letterCopy = document.getElementById("letterCopy");
+      const particleCanvas = document.getElementById("particleCanvas");
+      const particleContext = particleCanvas.getContext("2d");
+      const goldenRipple = document.getElementById("goldenRipple");
+      const scrollControl = document.getElementById("scrollControl");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const autoScrollPixelsPerSecond = reducedMotion ? 0 : 19;
+      const particleDuration = 5200;
+      const letterRevealTime = 1050;
+      const particles = [];
+      let experienceStarted = false;
+      let autoScrolling = false;
+      let scrollPosition = 0;
+      let animationFrameId = 0;
+      let animationStartedAt = 0;
+      let previousFrameAt = 0;
+      let lastRipplePoint = null;
+      let audioFailed = false;
+
+      const originalLetter = `🌹 To my beautiful soul 🌹
+
+I’m writing this from the lawns of the Taj Mahal…
+And as I sit here looking at this monument of love and purity,
+one thought keeps coming back to me —
+some people become feelings, not just memories.
+And you… you are one of those rare people.
+
+Destiny has a strange way of working.
+It brings someone into our life so silently, without warning,
+and suddenly their presence becomes the most peaceful part of our days.
+
+I may have never seen your face,
+but your heart, your nature, your softness —
+they’ve shown me a kind of beauty no eyes can measure.
+
+There were days when my mind felt heavy,
+days when I couldn’t understand my own thoughts…
+But one small conversation with you,
+or even hearing you for a few seconds,
+made everything lighter, calmer, and peaceful.
+Very few people can do that…
+and you do it so effortlessly.
+
+You entered my life quietly,
+yet you changed its rhythm in a way I can never explain.
+I don’t know what name to give this bond —
+friendship, affection, or something even deeper —
+but I know one thing with complete clarity:
+you are a blessing I never expected,
+and someone I silently thank life for every single day.
+
+I never feel alone.
+Because some people walk with your thoughts,
+they stay with your mind in the softest way.
+And you, 
+you’ve always been that silent, comforting presence for me.
+
+Even when misunderstandings happened…
+even when we went silent…
+not once did I feel anger toward you.
+Someone like you deserves only patience, gentleness, and respect.
+
+If I ever hurt you in any way — knowingly or unknowingly —
+I am truly sorry.
+I never had even a moment of intention to hurt you.
+Not even in my dreams.
+
+On your special day,
+I pray for the same peace and warmth in your life
+that you unknowingly bring into mine.
+May every step you take be surrounded with goodness.
+May every wish in your heart come true.
+And may your beautiful soul always feel protected, valued, and cherished.
+
+Happy Birthday, Habee 🎂
+You are a rare soul…
+someone who makes this world softer just by being in it.
+Enjoy your day with your loved ones…
+smile freely, capture memories,
+and receive all the happiness you truly deserve. 🩵
+
+With a heart that always  prays for your happiness,
+Ranjith Saijala`;
+
+      for (const paragraphText of originalLetter.split("\n\n")) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = paragraphText;
+        letterCopy.append(paragraph);
+      }
+
+      const letterParagraphs = [...letterCopy.querySelectorAll("p")];
+      let paragraphObserver;
+      if ("IntersectionObserver" in window) {
+        paragraphObserver = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) entry.target.classList.add("is-visible");
+          }
+        }, { threshold: .12 });
+        for (const paragraph of letterParagraphs) paragraphObserver.observe(paragraph);
+      }
+
+      function resizeCanvas() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+        particleCanvas.width = Math.round(window.innerWidth * ratio);
+        particleCanvas.height = Math.round(window.innerHeight * ratio);
+        particleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function createParticles(originX, originY) {
+        particles.length = 0;
+        const colors = ["#ffe1a3", "#f4c66e", "#fff3d4", "#e9c5ff", "#ffdfa7"];
+        const count = reducedMotion ? 26 : 92;
+        for (let index = 0; index < count; index += 1) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 26 + Math.random() * (reducedMotion ? 70 : 190);
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 28,
+            size: 1 + Math.random() * 2.8,
+            delay: Math.random() * .55,
+            color: colors[index % colors.length]
+          });
+        }
+      }
+
+      function drawParticles(elapsed) {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        particleContext.clearRect(0, 0, width, height);
+        if (elapsed >= particleDuration) return;
+
+        const seconds = elapsed / 1000;
+        const fade = Math.min(1, (particleDuration - elapsed) / 1500);
+        for (const particle of particles) {
+          const age = Math.max(0, seconds - particle.delay);
+          if (age <= 0) continue;
+          const progress = Math.min(1, age / 3.6);
+          const x = particle.x + particle.vx * age;
+          const y = particle.y + particle.vy * age + 38 * age * age;
+          const alpha = Math.max(0, (1 - progress) * fade);
+          if (alpha <= 0 || x < -20 || x > width + 20 || y < -20 || y > height + 20) continue;
+          particleContext.globalAlpha = alpha;
+          particleContext.fillStyle = particle.color;
+          particleContext.shadowColor = particle.color;
+          particleContext.shadowBlur = particle.size * 5;
+          particleContext.beginPath();
+          particleContext.arc(x, y, particle.size * (1 - progress * .45), 0, Math.PI * 2);
+          particleContext.fill();
+        }
+        particleContext.globalAlpha = 1;
+        particleContext.shadowBlur = 0;
+      }
+
+      function getMaximumScroll() {
+        return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      }
+
+      function updateScrollControl() {
+        const hasMoreToScroll = window.scrollY < getMaximumScroll() - 3;
+        const showControl = experienceStarted && !autoScrolling && hasMoreToScroll;
+        scrollControl.classList.toggle("is-visible", showControl);
+        scrollControl.setAttribute("aria-hidden", String(!showControl));
+        scrollControl.tabIndex = showControl ? 0 : -1;
+      }
+
+      function stopAutoScroll() {
+        if (!autoScrolling) return;
+        autoScrolling = false;
+        scrollPosition = window.scrollY;
+        updateScrollControl();
+      }
+
+      function animate(now) {
+        if (!animationStartedAt) animationStartedAt = now;
+        const elapsed = now - animationStartedAt;
+        const delta = previousFrameAt ? Math.min(50, now - previousFrameAt) : 0;
+        previousFrameAt = now;
+
+        drawParticles(elapsed);
+        if (!experienceStarted && elapsed >= letterRevealTime) {
+          experienceStarted = true;
+          letterCard.classList.add("is-visible");
+          letterCard.setAttribute("aria-hidden", "false");
+          introNote.textContent = audioFailed
+            ? "The letter is open. Use the audio controls to start the music."
+            : "The words are yours to read, at your own pace.";
+          tajButton.setAttribute("aria-expanded", "true");
+          if (paragraphObserver) {
+            for (const paragraph of letterParagraphs) paragraphObserver.observe(paragraph);
+          } else {
+            for (const paragraph of letterParagraphs) paragraph.classList.add("is-visible");
+          }
+          updateScrollControl();
+        }
+
+        if (autoScrolling && elapsed >= letterRevealTime) {
+          const maximum = getMaximumScroll();
+          scrollPosition = Math.min(maximum, scrollPosition + delta * autoScrollPixelsPerSecond / 1000);
+          window.scrollTo(0, scrollPosition);
+          if (scrollPosition >= maximum - 1) {
+            autoScrolling = false;
+            updateScrollControl();
+          }
+        }
+
+        const effectsActive = elapsed < particleDuration;
+        const scrollActive = autoScrolling && window.scrollY < getMaximumScroll() - 1;
+        if (effectsActive || scrollActive) {
+          animationFrameId = requestAnimationFrame(animate);
+        } else {
+          animationFrameId = 0;
+          previousFrameAt = 0;
+        }
+      }
+
+      function startAnimationLoop() {
+        if (animationFrameId) return;
+        previousFrameAt = 0;
+        animationFrameId = requestAnimationFrame(animate);
+      }
+
+      function openLetter(event) {
+        if (experienceStarted || experience.classList.contains("is-opening")) return;
+        experience.classList.add("is-opening");
+        tajButton.setAttribute("aria-label", "The letter is opening");
+        touchPrompt.childNodes[0].textContent = "The letter is opening…";
+        letterAudio.setAttribute("aria-hidden", "false");
+        letterAudio.tabIndex = 0;
+        introNote.textContent = "A little warmth is finding its way to you…";
+
+        const bounds = tajButton.getBoundingClientRect();
+        const pointX = event.clientX || bounds.left + bounds.width / 2;
+        const pointY = event.clientY || bounds.top + bounds.height / 2;
+        lastRipplePoint = { x: pointX, y: pointY };
+        goldenRipple.style.left = `${pointX}px`;
+        goldenRipple.style.top = `${pointY}px`;
+        createParticles(pointX, pointY);
+
+        const playback = letterAudio.play();
+        if (playback && typeof playback.catch === "function") playback.catch(error => {
+          audioFailed = true;
+          console.error("Could not start QR.mp3:", error);
+          introNote.textContent = "The letter is opening. Use the audio controls if the music did not start.";
+        });
+
+        autoScrolling = !reducedMotion;
+        scrollPosition = window.scrollY;
+        animationStartedAt = 0;
+        previousFrameAt = 0;
+        startAnimationLoop();
+        updateScrollControl();
+      }
+
+      tajImage.addEventListener("error", () => {
+        intro.classList.add("has-missing-image");
+      });
+      if (tajImage.complete && tajImage.naturalWidth === 0) {
+        intro.classList.add("has-missing-image");
+      }
+
+      tajButton.addEventListener("click", event => {
+        openLetter(event);
+      });
+
+      scrollControl.addEventListener("click", () => {
+        autoScrolling = true;
+        scrollPosition = window.scrollY;
+        startAnimationLoop();
+        updateScrollControl();
+      });
+
+      window.addEventListener("wheel", stopAutoScroll, { passive: true });
+      window.addEventListener("touchstart", event => {
+        if (!event.target.closest("#tajButton, #scrollControl")) stopAutoScroll();
+      }, { passive: true });
+      window.addEventListener("keydown", event => {
+        if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)
+          && !event.target.closest("button, audio")) {
+          stopAutoScroll();
+        }
+      });
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        if (lastRipplePoint && experience.classList.contains("is-opening")) {
+          const x = Math.max(0, Math.min(window.innerWidth, lastRipplePoint.x));
+          const y = Math.max(0, Math.min(window.innerHeight, lastRipplePoint.y));
+          goldenRipple.style.left = `${x}px`;
+          goldenRipple.style.top = `${y}px`;
+          lastRipplePoint = { x, y };
+        }
+        updateScrollControl();
+      });
+      window.addEventListener("scroll", updateScrollControl, { passive: true });
+
+      resizeCanvas();
+      updateScrollControl();
+    })();
+  </script>
+</body>
+</html>

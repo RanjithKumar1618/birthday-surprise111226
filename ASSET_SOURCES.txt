@@ -1,0 +1,56 @@
+Project media
+=============
+
+3.mp4
+- Ending video supplied for this project.
+- The film plays its first 50 seconds after the existing sequence, with its original sound.
+
+4.mp4
+- Continuation video supplied for this project.
+- The film plays its first 120 seconds after 3.mp4, with its original sound.
+
+Va.jpeg, Tit.jpeg, Nak.jpeg, Yo.jpeg, Ga.jpeg
+- Supplied visual references for the five elements of time.
+- Each image is blended into the moving continuation footage alongside its matching text, rather than shown as a separate photo card.
+- Ga.jpeg contains AVIF image data and is served with the matching image/avif content type.
+
+PA1.jpeg, UA1.jpeg, UA2.jpeg, UA3.jpeg, UA4.jpeg
+- Supplied constellation references for Purva Ashadha and the four Uttara Ashadha padas.
+- The displayed alignments are extracted from these exact images in this order; their full-image backgrounds are not shown.
+
+Ending sequence
+- From 1:19 to 2:08, the introductory date lines reveal and disappear one at a time.
+- Each phase then reveals its time range, name, centered descriptive title, the matching extracted star alignment, a circular outline around it, and its centered quality statement.
+
+1.mp4
+- Opening house video supplied for this project.
+- The film starts this video directly, with no poster or intro screen.
+
+2.mp4
+- Boy video supplied for this project.
+- The film plays the source clip from 18 to 24.5 seconds with a night color effect.
+- The film ends on the boy footage without a clock overlay.
+
+9.mp3
+- Music supplied for this project.
+- Playback starts at 1 second and stops at 18 seconds or the end of the audio, whichever comes first.
+
+8.mp3
+- Conversation background music starts with the captions, and the captions are paced across the full track duration so the music is not cut off.
+
+Next chapter
+- After the boy clip, the Heart-and-Me dialogue appears as on-screen captions.
+- The conversation, including a 2-second heartbeat transition, lasts 30 seconds.
+- Captions appear without a panel or rectangular background; the heart-shaped play/pause button stays.
+- The final 2.8 seconds of the boy footage dissolve continuously into a dark, moonlit cosmic scene with orbiting planets, drifting nebula, and a shooting star. Cosmic motion stays synchronized with playback and seeking.
+- Drag the thin timeline or use the arrow keys to seek through the film.
+
+Five elements continuation
+- The opening 7 seconds reveal "Now we are Moving into" followed by "The Five Elements of Time".
+- The remaining 113 seconds reveal the five supplied element entries in order, one at a time.
+- Within each entry, its title appears and disappears first, followed by its time detail, artwork, and quality statement, each revealed separately.
+- The artwork stays blended into the footage behind its quality statement; both fade before the next entry.
+- The quality statement appears without a "Quality" label or entry counter.
+- Element titles use a colorful, bold, cinematic entrance animation.
+
+Use play.bat to start the local server and open the film in your browser.
